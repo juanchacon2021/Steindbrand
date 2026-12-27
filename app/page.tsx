@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { track } from "@vercel/analytics";
 import { products } from "../lib/products";
 
 const bento = [
@@ -71,7 +72,7 @@ export default function Home() {
         </div>
         <div className="info" key={"t" + i} aria-live="polite">
           <h1>{p.name}</h1><p>{p.text}</p>
-          {p.amazonUrl ? <a className="btn" href={p.amazonUrl} target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
+          {p.amazonUrl ? <a className="btn" href={p.amazonUrl} onClick={() => track("amazon_click", { product: p.name, color })} target="_blank" rel="noopener noreferrer">Buy on Amazon</a>
             : <p className="soon">Coming soon to Amazon</p>}
         </div>
         <div className="product" key={"p" + i}>
@@ -91,7 +92,7 @@ export default function Home() {
           <h3>Color: <span className="cap">{color}</span></h3>
           {swatches("colors row")}
           <dl>{bag.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          {bag.amazonUrl ? <a className="btn" href={bag.amazonUrl} target="_blank" rel="noopener noreferrer">Buy on Amazon</a> : <p className="soon">Coming soon to Amazon</p>}
+          {bag.amazonUrl ? <a className="btn" href={bag.amazonUrl} onClick={() => track("amazon_click", { product: bag.name, color })} target="_blank" rel="noopener noreferrer">Buy on Amazon</a> : <p className="soon">Coming soon to Amazon</p>}
         </div>
       </section>
 
