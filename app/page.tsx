@@ -21,8 +21,8 @@ export default function Home() {
   const bag = products[0];
   // Dos capas: el color nuevo se revela sobre el anterior
   const Bag = () => (<div className="bagstack">
-    <img src={`/bag-${prev}.png`} alt="" />
-    <img key={color} className={color === prev ? "" : "reveal"} src={`/bag-${color}.png`} alt={`${bag.name} in ${color}`} />
+    <img src={`/bag-${prev}.webp`} alt="" />
+    <img key={color} className={color === prev ? "" : "reveal"} src={`/bag-${color}.webp`} alt={`${bag.name} in ${color}`} />
   </div>);
   const swatches = (cls: string) => (<ul className={cls} aria-label="Choose a color">{bag.colors.map(c =>
     <li key={c}><button aria-pressed={c === color} onClick={() => paint(c)}><img src={`/c-${c}.png`} alt="" /><span>{c}</span></button></li>)}</ul>);

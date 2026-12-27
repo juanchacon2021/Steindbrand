@@ -1,6 +1,6 @@
 // Para publicar un producto: agrega image (PNG sin fondo), textos y amazonUrl.
 export const products = [
-  { tab: "Bag", name: "Tactical Cooler Backpack", word: "CARRY COLD", image: "/bag.png", amazonUrl: "",
+  { tab: "Bag", name: "Tactical Cooler Backpack", word: "CARRY COLD", image: "/bag-tan.webp", amazonUrl: "",
     text: "A soft cooler you wear on your back, for camping, picnics, fishing and cycling.",
     colors: ["tan", "black", "camo", "gray"],
     // Agrega capacidad, medidas, peso y material cuando el proveedor los confirme
