@@ -37,7 +37,7 @@ footer{padding:1.5rem 5vw;background:var(--brown);color:var(--cream)}
 .giant span{animation:letter .7s cubic-bezier(.2,.9,.2,1) both}
 .info{animation:slide .6s ease-out both}
 .product{animation:swap .8s cubic-bezier(.2,.9,.2,1) both}
-.product img{animation:float 5s ease-in-out infinite alternate}}
+.product .bagstack{animation:float 5s ease-in-out infinite alternate}}
 .paused *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){.layer,.giant,.marquee div{translate:none}}
 @keyframes letter{from{opacity:0;translate:0 80%;rotate:12deg}}
@@ -53,3 +53,16 @@ footer{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between}
 footer a{text-underline-offset:5px;transition:color .2s}footer a:hover{color:#ff9a4d;text-decoration-thickness:3px}
 @media(max-width:800px){.stage{padding-inline:1.5rem}.arrow{top:26vh;width:46px;height:46px}.prev{left:.6rem}.next{right:.6rem}nav{gap:1.2rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.colors button{display:grid;justify-items:center;background:none;border:0;color:inherit;font:inherit;text-transform:capitalize;cursor:pointer}
+.colors img{border:3px solid transparent;transition:transform .2s}.colors button:hover img{transform:translateY(-3px)}.colors [aria-pressed=true] img{border-color:var(--red)}
+.bagstack{display:grid;place-items:center}.bagstack img{grid-area:1/1}
+.detail{display:grid;grid-template-columns:1.1fr 1fr;gap:4rem;align-items:center}
+.shot{border-radius:28px;padding:3rem;display:grid;place-items:center}.shot img{max-width:100%;max-height:600px;filter:drop-shadow(0 24px 24px #0007)}
+.detail h3{margin:1.5rem 0 .5rem}.detail p{margin-top:.8rem}.cap{text-transform:capitalize}
+.row{display:flex;flex-wrap:wrap}
+dl{margin:1.5rem 0}dl div{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 0;border-bottom:1px solid #4f311c33}dt{font-weight:700}dd{text-align:right}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;padding:4rem 5vw;background:var(--brown);color:var(--cream)}
+@media(max-width:800px){.detail,.pillars{grid-template-columns:1fr;gap:2rem}section.detail{padding:3rem 1.5rem}.shot{padding:1.5rem}}
+@media(prefers-reduced-motion:no-preference){.reveal{animation:reveal .75s cubic-bezier(.6,0,.2,1) both}}
+@keyframes reveal{from{clip-path:circle(0 at 50% 60%);scale:1.08}to{clip-path:circle(100% at 50% 60%);scale:1}}
+section.detail{padding-block:5rem;padding-inline:5vw}@media(max-width:800px){section.detail{padding-inline:1.5rem}}

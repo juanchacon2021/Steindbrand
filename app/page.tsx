@@ -16,6 +16,16 @@ export default function Home() {
   const [paused, setPaused] = useState(false);
   const canvas = useRef<HTMLCanvasElement>(null);
   const p = products[i];
+  const [[color, prev], setColors] = useState(["tan", "tan"]);
+  const paint = (c: string) => { if (c !== color) setColors([c, color]); };
+  const bag = products[0];
+  // Dos capas: el color nuevo se revela sobre el anterior
+  const Bag = () => (<div className="bagstack">
+    <img src={`/bag-${prev}.png`} alt="" />
+    <img key={color} className={color === prev ? "" : "reveal"} src={`/bag-${color}.png`} alt={`${bag.name} in ${color}`} />
+  </div>);
+  const swatches = (cls: string) => (<ul className={cls} aria-label="Choose a color">{bag.colors.map(c =>
+    <li key={c}><button aria-pressed={c === color} onClick={() => paint(c)}><img src={`/c-${c}.png`} alt="" /><span>{c}</span></button></li>)}</ul>);
   const go = (d: number) => setI((i + d + products.length) % products.length);
 
   useEffect(() => {
@@ -65,16 +75,29 @@ export default function Home() {
             : <p className="soon">Coming soon to Amazon</p>}
         </div>
         <div className="product" key={"p" + i}>
-          {p.image ? <img src={p.image} alt={p.name + " in tan"} /> : <img className="ghost" src="/logo.png" alt="" />}
+          {p.image ? Bag() : <img className="ghost" src="/logo.png" alt="" />}
         </div>
-        {p.colors.length > 0 && <ul className="colors" aria-label="Available colors">
-          {p.colors.map(c => <li key={c}><img src={`/c-${c}.png`} alt="" /><span>{c}</span></li>)}</ul>}
+        {p.colors.length > 0 && swatches("colors")}
         <button className="pause" onClick={() => setPaused(!paused)}>{paused ? "Play motion" : "Pause motion"}</button>
       </section>
 
       <div className="marquee" aria-hidden="true"><div>{"Stone tough · Fire driven · ".repeat(8)}</div></div>
 
-      <section id="gear" className="mesh dark">
+      <section id="gear" className="detail">
+        <div className="shot mesh">{Bag()}</div>
+        <div>
+          <h2>{bag.name}</h2>
+          <p>{bag.text}</p>
+          <h3>Color: <span className="cap">{color}</span></h3>
+          {swatches("colors row")}
+          <dl>{bag.specs.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {bag.amazonUrl ? <a className="btn" href={bag.amazonUrl} target="_blank" rel="noopener noreferrer">Buy on Amazon</a> : <p className="soon">Coming soon to Amazon</p>}
+        </div>
+      </section>
+
+      <section className="pillars">{[["Extreme durability", "Rugged gear, designed to withstand any terrain and challenge."], ["Absolute comfort", "The comforts of home stay intact on every expedition."], ["Guaranteed quality", "Only highly reliable products, so explorers always have the best support."]].map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</section>
+
+      <section className="mesh dark">
         <h2>Inside the backpack</h2>
         <div className="bento">{bento.map(([s, t, d]) => <article key={t} className={s}><h3>{t}</h3><p>{d}</p></article>)}</div>
       </section>
