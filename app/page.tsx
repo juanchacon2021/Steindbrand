@@ -1,16 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@vercel/analytics";
+import { Categories, PackGuide, Faq } from "./Sections";
 import { products } from "../lib/products";
-
-const bento = [
-  ["wide", "Soft cooler inside", "A thermal compartment with a leak-resistant design, opened from the top zipper."],
-  ["", "Water-repellent fabric", "Made to shrug off splashes on the trail."],
-  ["", "Room to pack", "Large main body plus two front pockets."],
-  ["", "Mesh side pockets", "Bottles stay within reach."],
-  ["", "Webbing and slots", "Clip extra gear to the front."],
-  ["wide", "Where it goes", "Camping, picnics, fishing days and bike rides."],
-];
 
 export default function Home() {
   const [i, setI] = useState(0);
@@ -98,15 +90,14 @@ export default function Home() {
 
       <section className="pillars">{[["Extreme durability", "Rugged gear, designed to withstand any terrain and challenge."], ["Absolute comfort", "The comforts of home stay intact on every expedition."], ["Guaranteed quality", "Only highly reliable products, so explorers always have the best support."]].map(([t, d]) => <div key={t}><h3>{t}</h3><p>{d}</p></div>)}</section>
 
-      <section className="mesh dark">
-        <h2>Inside the backpack</h2>
-        <div className="bento">{bento.map(([s, t, d]) => <article key={t} className={s}><h3>{t}</h3><p>{d}</p></article>)}</div>
-      </section>
+      <Categories />
+      <PackGuide />
 
       <section id="story" className="story">
         <img src="/logo.png" alt="Steinbrand, Quality Outdoor Gear" />
         <div><h2>Stein and Brand</h2><p>Stein means stone. Brand means fire. The name joins the resilience of the mountains with a passion for adventure.</p></div>
       </section>
+      <Faq />
       <section id="contact" className="contact">
         <h2>Contact</h2><p>Our contact details are coming soon.</p>
       </section>
